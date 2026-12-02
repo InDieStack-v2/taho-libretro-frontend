@@ -1,0 +1,10 @@
+# Libretro cores bundled in the native console player (specs/013-native-libretro-runtime, research R3).
+# mgba, gambatte and fceumm are the EmulatorJS forks, at the last commit before the EmulatorJS 4.2.3 core build (2025-06-15),
+# so save RAM is byte-identical to what the web console player writes. mesens (SNES) is libretro's Mesen-S:
+# the web player's SNES engine (snes9x) forbids commercial use, so native SNES uses a different engine.
+# Format: name  repo  commit  license  built-as
+# Rebuild with `pnpm android:cores`. Any change to this file needs spike S4 (save round trip) re-run before release.
+mgba      https://github.com/EmulatorJS/mgba               57678d6180e7020798809703283e02d2bba18b63  MPL-2.0            cmake
+gambatte  https://github.com/EmulatorJS/gambatte-libretro  811b1f7a56c16f8588caada36d7a3f9a56cb16d4  GPL-2.0-only       make
+fceumm    https://github.com/EmulatorJS/libretro-fceumm    d9d7e141274d07186b6a871ca2919b6f13cfb2f9  GPL-2.0-or-later   ndk-build
+mesens    https://github.com/libretro/Mesen-S              9e4fdeb9b336470bc96beb8765b2e79c86a2da1e  GPL-3.0            ndk-build
