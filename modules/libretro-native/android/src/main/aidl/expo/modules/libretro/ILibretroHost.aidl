@@ -14,7 +14,7 @@ interface ILibretroHost {
   void setSurface(in Surface surface);
   oneway void setButtons(int mask);
   // rect: where the picture goes, as fractions of the view (x, y, w, h); it may extend past the view.
-  oneway void setDisplay(int filter, int rotation, float x, float y, float w, float h);
+  oneway void setDisplay(int filter, int rotation, float x, float y, float w, float h, int margin);
   // Replaces the core options; the core is told once, between frames.
   oneway void setOptions(in String[] keys, in String[] values);
   // Brightness and contrast factors (feature 040), 1 and 1 = unchanged.

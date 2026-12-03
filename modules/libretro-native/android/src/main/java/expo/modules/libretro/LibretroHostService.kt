@@ -81,7 +81,7 @@ class LibretroHostService : Service() {
 
     override fun setSurface(surface: Surface?) { frontend?.nativeSetSurface(surface) }
     override fun setButtons(mask: Int) { frontend?.nativeSetButtons(mask) }
-    override fun setDisplay(filter: Int, rotation: Int, x: Float, y: Float, w: Float, h: Float) { frontend?.nativeSetDisplay(filter, rotation, x, y, w, h) }
+    override fun setDisplay(filter: Int, rotation: Int, x: Float, y: Float, w: Float, h: Float, margin: Int) { frontend?.nativeSetDisplay(filter, rotation, x, y, w, h, margin) }
     override fun setOptions(keys: Array<String>, values: Array<String>) { frontend?.nativeSetOptions(keys, values) }
     override fun setPicture(brightness: Float, contrast: Float) { frontend?.nativeSetPicture(brightness, contrast) }
     override fun setMuted(muted: Boolean) { frontend?.nativeSetMuted(muted) }

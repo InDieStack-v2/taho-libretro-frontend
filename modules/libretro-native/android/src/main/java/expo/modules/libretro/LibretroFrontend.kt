@@ -21,7 +21,7 @@ class LibretroFrontend(private val sink: Sink) {
   external fun nativeStart(core: String, romPath: String, sramPath: String?, scratchDir: String, optionKeys: Array<String>, optionValues: Array<String>): Int
   external fun nativeGeometry(): FloatArray // width, height, aspect ratio
   external fun nativeSetSurface(surface: Surface?)
-  external fun nativeSetDisplay(filter: Int, rotation: Int, x: Float, y: Float, w: Float, h: Float)
+  external fun nativeSetDisplay(filter: Int, rotation: Int, x: Float, y: Float, w: Float, h: Float, margin: Int)
   external fun nativeSetOptions(keys: Array<String>, values: Array<String>)
   external fun nativeSetPicture(brightness: Float, contrast: Float)
   external fun nativeSetButtons(mask: Int)

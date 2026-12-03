@@ -108,6 +108,7 @@ struct G {
   std::atomic<int> filter{0}, rotation{0};  // filter 0 = nearest, 1 = linear; rotation in quarter turns
   // Where the picture goes in the surface, as fractions of it (0..1, and beyond for a crop or zoom). GL clips what overflows.
   std::atomic<float> rectX{0.0f}, rectY{0.0f}, rectW{1.0f}, rectH{1.0f};
+  std::atomic<uint32_t> margin{0xFF000000u};  // ARGB of the surface around the picture
   std::atomic<bool> redraw{false};  // the display setting changed: draw the last frame again, even while paused
   std::atomic<float> bright{1.0f}, contrast{1.0f};  // feature 040: picture factors, 1 = unchanged (specs/040-graphic-engines research R4)
   // Feature 040: the core options the app set. `pendingOptions` is written by the binder thread under mu; the emulation thread
@@ -341,8 +342,9 @@ void draw() {
     tex[k * 2] = img[c * 2];
     tex[k * 2 + 1] = img[c * 2 + 1];
   }
-  // The margins of a picture that does not fill the surface are black, whatever an earlier draw left there.
-  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+  // The margins of a picture that does not fill the surface take the colour behind the view, whatever an earlier draw left there.
+  const uint32_t m = g.margin.load();
+  glClearColor(((m >> 16) & 0xFF) / 255.0f, ((m >> 8) & 0xFF) / 255.0f, (m & 0xFF) / 255.0f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT);
   glUseProgram(gl.prog);
   glUniform1f(gl.uBgr, gl.texPf == PF_XRGB8888 ? 1.0f : 0.0f);
@@ -781,13 +783,14 @@ JNIEXPORT void JNICALL Java_expo_modules_libretro_LibretroFrontend_nativeSetSurf
   g.cv.wait_for(lk, std::chrono::seconds(2), [&] { return g.appliedGen == gen || g.stop || !g.running; });
 }
 
-JNIEXPORT void JNICALL Java_expo_modules_libretro_LibretroFrontend_nativeSetDisplay(JNIEnv*, jobject, jint filter, jint rotation, jfloat x, jfloat y, jfloat w, jfloat h) {
+JNIEXPORT void JNICALL Java_expo_modules_libretro_LibretroFrontend_nativeSetDisplay(JNIEnv*, jobject, jint filter, jint rotation, jfloat x, jfloat y, jfloat w, jfloat h, jint margin) {
   g.filter = filter;
   g.rotation = rotation;
   g.rectX = x;
   g.rectY = y;
   g.rectW = w;
   g.rectH = h;
+  g.margin = static_cast<uint32_t>(margin);
   g.redraw = true;
   g.cv.notify_all();
 }
